@@ -1,26 +1,78 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-background: #ffffff;
+  --color-foreground: rgb(5, 36, 36);
+  --color-primary: #3b82f6;
+  --color-secondary: rgb(171, 255, 2);
+  --color-accent: rgb(5, 36, 36);
+  
+  --color-light-gray: #c2c2c2;
+  --color-dark-gray: #7f7f7f;
+
+  --font-sans: "SuisseIntl", sans-serif;
+  --font-mono: "Geist Mono", monospace;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+@font-face {
+  font-display: swap;
+  font-family: SuisseIntl;
+  font-style: normal;
+  font-weight: 400;
+  src: url(/fonts/SuisseIntl-Regular.woff2) format("woff2");
+}
+@font-face {
+  font-display: swap;
+  font-family: SuisseIntl;
+  font-style: normal;
+  font-weight: 450;
+  src: url(/fonts/SuisseIntl-Book.woff2) format("woff2");
+}
+@font-face {
+  font-display: swap;
+  font-family: SuisseIntl;
+  font-style: normal;
+  font-weight: 500;
+  src: url(/fonts/SuisseIntl-Medium.woff2) format("woff2");
+}
+@font-face {
+  font-display: swap;
+  font-family: SuisseIntl;
+  font-style: normal;
+  font-weight: 600;
+  src: url(/fonts/SuisseIntl-Semibold.woff2) format("woff2");
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+@font-face {
+  font-display: swap;
+  font-family: 'Geist Mono';
+  font-style: normal;
+  font-weight: 400;
+  src: url(/fonts/GeistMono-Regular.woff2) format("woff2");
+}
+@font-face {
+  font-display: swap;
+  font-family: 'Geist Mono';
+  font-style: normal;
+  font-weight: 600;
+  src: url(/fonts/GeistMono-SemiBold.woff2) format("woff2");
+}
+@font-face {
+  font-display: swap;
+  font-family: 'Geist Mono';
+  font-style: normal;
+  font-weight: 700;
+  src: url(/fonts/GeistMono-Bold.woff2) format("woff2");
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--color-background);
+  color: var(--color-foreground);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
 }
