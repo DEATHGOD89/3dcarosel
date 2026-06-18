@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useEffect } from "react";
-import { useScroll } from "framer-motion";
+import { useScroll, useSpring } from "framer-motion";
 
 import ScrollText from "./ScrollText";
 
@@ -15,17 +15,26 @@ export default function HeroSection() {
     offset: ["start start", "end start"],
   });
 
+  const smoothProgress = useSpring(scrollYProgress, {
+    stiffness: 100,
+    damping: 30,
+    restDelta: 0.001
+  });
+
   useEffect(() => {
     const video = videoRef.current;
     if (!video) return;
 
     let unsubscribe: () => void;
+    let animationFrameId: number;
 
     const setupScroll = () => {
-      unsubscribe = scrollYProgress.on("change", (latest) => {
+      unsubscribe = smoothProgress.on("change", (latest) => {
         if (video.duration) {
-          // Play the video forward as we scroll down past the hero
-          video.currentTime = latest * video.duration;
+          if (animationFrameId) cancelAnimationFrame(animationFrameId);
+          animationFrameId = requestAnimationFrame(() => {
+            if (video) video.currentTime = latest * video.duration;
+          });
         }
       });
     };

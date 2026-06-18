@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useEffect } from "react";
-import { MotionValue } from "framer-motion";
+import { MotionValue, useSpring } from "framer-motion";
 
 interface ScrollVideoProps {
   src: string;
@@ -10,18 +10,29 @@ interface ScrollVideoProps {
 
 export default function ScrollVideo({ src, progress }: ScrollVideoProps) {
   const videoRef = useRef<HTMLVideoElement>(null);
+  
+  // Apply a spring physics smoother to the raw scroll progress
+  const smoothProgress = useSpring(progress, {
+    stiffness: 100,
+    damping: 30,
+    restDelta: 0.001
+  });
 
   useEffect(() => {
     const video = videoRef.current;
     if (!video) return;
 
     let unsubscribe: () => void;
+    let animationFrameId: number;
 
     const setupScroll = () => {
-      unsubscribe = progress.on("change", (latest) => {
+      unsubscribe = smoothProgress.on("change", (latest) => {
         if (video.duration) {
-          // Play the video forward as we scroll down, reverse as we scroll up
-          video.currentTime = latest * video.duration;
+          // Use requestAnimationFrame to ensure smooth 60fps updates without dropping frames
+          if (animationFrameId) cancelAnimationFrame(animationFrameId);
+          animationFrameId = requestAnimationFrame(() => {
+            if (video) video.currentTime = latest * video.duration;
+          });
         }
       });
     };
